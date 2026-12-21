@@ -2,24 +2,6 @@
 (function () {
   'use strict';
 
-  // Load the interactive Google Map only when the visitor asks for it (faster pages, no tracking until then).
-  var btn = document.querySelector('[data-load-map]');
-  if (btn) {
-    btn.addEventListener('click', function () {
-      var box = document.getElementById(btn.getAttribute('data-load-map'));
-      if (!box) return;
-      var f = document.createElement('iframe');
-      f.src = btn.getAttribute('data-src');
-      f.title = 'Map showing The Bake Basket in Madhavaram, Chennai';
-      f.loading = 'lazy';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.setAttribute('allowfullscreen', '');
-      while (box.firstChild) box.removeChild(box.firstChild);
-      box.appendChild(f);
-      btn.hidden = true;
-    });
-  }
-
   // Close the mobile menu after a link is chosen.
   var mnav = document.querySelector('.mnav');
   if (mnav) {
